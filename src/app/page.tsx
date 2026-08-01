@@ -36,10 +36,10 @@ export default function Home() {
 
             <div className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
               <p className="text-[1.125rem] leading-[1.6] text-ink/85">
-                I own analytics at Meds.com — funnel, retention, lifetime value,
-                and the monitoring that keeps revenue from breaking quietly. On
-                my own time I designed, built, and now run two live
-                options-trading platforms.
+                I own analytics at Meds.com — customer funnel, retention,
+                lifetime value, and the monitoring that keeps revenue from
+                breaking quietly. On my own time I designed, built, and now run
+                two live options-trading platforms.
               </p>
               <ul className="space-y-1 font-mono text-[11px] leading-[1.7] tracking-[0.02em] text-graphite">
                 <li>2 live products</li>
@@ -151,10 +151,10 @@ export default function Home() {
             >
               <p>
                 Advanced analytics across customer, payment, and marketing data:
-                finding which levers move retention and revenue, and which ones
-                only look like they do. The interesting work is almost never the
-                model — it is framing an ambiguous question so that the answer
-                can change what the company does next.
+                finding which levers move conversion, retention, revenue, and
+                which ones only look like they do. The interesting work is
+                almost never the model — it is framing an ambiguous question so
+                that the answer can change what the company does next.
               </p>
             </Row>
           </Section>
