@@ -36,7 +36,7 @@ export default function Home() {
               <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.015em]">
                 Data scientist by day.
                 <br />
-                <em className="italic">Software engineer by night.</em>
+                <em className="italic">Sole builder by night.</em>
               </h1>
 
               <div className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
@@ -50,7 +50,7 @@ export default function Home() {
                   <li>2 live products</li>
                   <li>150+ registered users</li>
                   <li>50 subscribers +</li>
-                  <li className="text-products">sole builder</li>
+                  <li className="text-products">2 iOS apps shipped</li>
                   <li className="pt-1 text-faint">as of {METRICS_AS_OF}</li>
                 </ul>
               </div>
