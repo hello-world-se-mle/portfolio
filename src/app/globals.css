@@ -3,10 +3,10 @@
 /*
   Two tracks, two colours.
 
-  Everything on this page is one of two kinds of work: analysis (the day
-  job) or shipping (the products). The palette encodes that distinction and
-  nothing else — there is no third accent, and neither colour is ever used
-  decoratively.
+  Every piece of work here ends in one of two things: a decision someone
+  else acts on, or a product I own and run. The palette encodes that
+  distinction and nothing else — there is no third accent, and neither
+  colour is ever used decoratively.
 */
 :root {
   --paper: #edeeea;
@@ -14,8 +14,8 @@
   --graphite: #5c6268;
   --faint: #9a9f9b;
   --rule: #d7d9d3;
-  --analysis: #2b3fd1;
-  --shipping: #9c6410;
+  --decisions: #2b3fd1;
+  --products: #9c6410;
   /* GitHub's contribution ramp. A deliberate exception to the two-accent
      rule: the green is what makes the grid legible as a commit history at
      a glance, and that recognition is the whole point of the figure. */
@@ -32,8 +32,8 @@
     --graphite: #8b9198;
     --faint: #5b6167;
     --rule: #23262a;
-    --analysis: #8296ff;
-    --shipping: #e0a63f;
+    --decisions: #8296ff;
+    --products: #e0a63f;
     --commit-1: #0e4429;
     --commit-2: #006d32;
     --commit-3: #26a641;
@@ -47,8 +47,8 @@
   --color-graphite: var(--graphite);
   --color-faint: var(--faint);
   --color-rule: var(--rule);
-  --color-analysis: var(--analysis);
-  --color-shipping: var(--shipping);
+  --color-decisions: var(--decisions);
+  --color-products: var(--products);
   --font-display: var(--font-instrument-serif);
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
@@ -71,7 +71,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--analysis);
+  outline: 2px solid var(--decisions);
   outline-offset: 3px;
   border-radius: 1px;
 }

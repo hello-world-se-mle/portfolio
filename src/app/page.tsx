@@ -50,7 +50,7 @@ export default function Home() {
                   <li>2 live products</li>
                   <li>150+ registered users</li>
                   <li>50 subscribers +</li>
-                  <li className="text-shipping">sole builder</li>
+                  <li className="text-products">sole builder</li>
                   <li className="pt-1 text-faint">as of {METRICS_AS_OF}</li>
                 </ul>
               </div>
@@ -69,7 +69,7 @@ export default function Home() {
 
             <Section
               id="dte"
-              track="shipping"
+              track="products"
               kicker="Mar 2026 — now"
               title="My 0DTE Options"
               href="https://my0dteoptions.com"
@@ -107,7 +107,7 @@ export default function Home() {
 
             <Section
               id="wsob"
-              track="shipping"
+              track="products"
               kicker="Feb 2026 — now"
               title="Wall Street Option Bets"
               href="https://wallstreetoptionbets.com"
@@ -132,7 +132,7 @@ export default function Home() {
 
             <Section
               id="monitoring"
-              track="analysis"
+              track="decisions"
               kicker="Apr 2026 — now"
               title="Watching the money move"
             >
@@ -156,7 +156,7 @@ export default function Home() {
 
             <Section
               id="growth"
-              track="analysis"
+              track="decisions"
               kicker="Sep 2022 — now"
               title="Where growth actually comes from"
             >
@@ -182,7 +182,7 @@ export default function Home() {
 
             <Section
               id="genome"
-              track="analysis"
+              track="decisions"
               kicker="Jan 2022 — Aug 2022"
               title="Patterns in the genome"
             >
