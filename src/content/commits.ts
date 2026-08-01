@@ -142,5 +142,5 @@ export const commits = {
   busiestDay: { date: "2026-01-27", count: 16 },
   weekendShare: 0.258,
   /** Share of commits landing between 10pm and 2am. */
-  nightShare: 0.310,
+  nightShare: 0.31,
 };

@@ -1,7 +1,8 @@
 import { CommitCalendar } from "@/components/CommitCalendar";
 import { Row, Section } from "@/components/Figure";
+import { TimelineStrip } from "@/components/TimelineStrip";
 import { VerticalTimeline } from "@/components/VerticalTimeline";
-import { person } from "@/content/site";
+import { METRICS_AS_OF, person } from "@/content/site";
 
 export default function Home() {
   return (
@@ -46,11 +47,18 @@ export default function Home() {
                 <li>150+ registered users</li>
                 <li>50 subscribers +</li>
                 <li className="text-shipping">sole builder</li>
+                <li className="pt-1 text-faint">as of {METRICS_AS_OF}</li>
               </ul>
             </div>
 
+            {/* The sticky rail needs a margin a phone hasn't got, so narrow
+                screens get the same two tracks lying down, once. */}
+            <div className="mt-12">
+              <TimelineStrip />
+            </div>
+
             {/* The headline claims a night shift. This is the evidence. */}
-            <div className="mt-14 md:mt-16">
+            <div className="mt-12 md:mt-16">
               <CommitCalendar />
             </div>
           </div>
@@ -68,6 +76,8 @@ export default function Home() {
                   150+ registered users
                   <br />
                   50 subscribers +
+                  <br />
+                  <span className="text-faint">as of {METRICS_AS_OF}</span>
                 </>
               }
             >
@@ -79,11 +89,13 @@ export default function Home() {
                 iOS before it goes stale.
               </p>
             </Row>
-            <Row note="sole builder">
+            <Row note="build · market · price · support">
               <p>
-                I designed it, built it, and I run it. Nobody else has ever
-                committed to the repository — which means every decision in it,
-                good or bad, is one I had to live with afterwards.
+                I designed it, built it, and I run it — and running it turns out
+                to be mostly not code. I do the marketing and the SEO, write the
+                content, set the pricing and the tiers, and answer the support
+                email. Nobody else has ever committed to the repository, and
+                every decision in it is one I had to live with afterwards.
               </p>
             </Row>
           </Section>
@@ -102,10 +114,12 @@ export default function Home() {
                 trading, and streaming AI chat. The iOS app is on the App Store.
               </p>
             </Row>
-            <Row note="sole builder">
+            <Row>
               <p>
                 WSOB and 0DTE are separate products with separate customers and
-                separate billing. I build and run both.
+                separate billing. I build and run both — down to the blog, the
+                free tools, and the search work that brings people to the door
+                in the first place.
               </p>
             </Row>
           </Section>
@@ -185,20 +199,30 @@ export default function Home() {
               about
             </p>
             <div className="mt-7 space-y-5 pb-16 md:pb-24">
-              <Row note={person.credential}>
+              <Row note="the same skill, twice">
                 <p>
-                  I came to data science through a Ph.D. in Biomedical
-                  Engineering, which is mostly a long training in being careful
-                  about what the evidence supports. That habit is the part I
-                  kept.
+                  By day I tell a company which levers move conversion and
+                  retention. By night I run a subscription business where
+                  retention is my own problem — my funnel, my churn, my pricing,
+                  my money. The two halves of this page are one skill pointed at
+                  someone else&rsquo;s business, and then at mine.
                 </p>
               </Row>
               <Row>
                 <p>
-                  The rest is a bias for shipping. Analysis that stops at a
-                  recommendation is unfinished work, so I tend to keep going
-                  until something is running — a monitor, a pipeline, a product
-                  with customers on it.
+                  That loop is the part I find hard to get any other way. Most
+                  analysis ends at a recommendation somebody else has to act on,
+                  and you rarely learn whether you were right. Mine
+                  doesn&rsquo;t get that luxury, which changes what I look at:
+                  which numbers actually move behaviour, and which ones only
+                  look decisive in a deck.
+                </p>
+              </Row>
+              <Row note={person.credential}>
+                <p>
+                  I came to it through a Ph.D. in Biomedical Engineering, which
+                  is mostly a long training in being careful about what the
+                  evidence supports. That habit is the part I kept.
                 </p>
               </Row>
             </div>
@@ -215,6 +239,11 @@ export default function Home() {
             <h2 className="mt-3 font-display text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.08]">
               Say hello.
             </h2>
+            <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-ink/85">
+              Email is the fastest way to reach me, and I read all of it. I am
+              always glad to talk about retention and pricing, options, or what
+              it actually takes to run a product on your own.
+            </p>
             <ul className="mt-8 space-y-2 pb-10 font-mono text-[13px]">
               <li>
                 <a
