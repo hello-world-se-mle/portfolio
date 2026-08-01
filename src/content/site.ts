@@ -35,8 +35,7 @@ export const person = {
   credential: "Ph.D., Biomedical Engineering",
   location: "Austin, Texas",
   email: "my0dteoptions@gmail.com",
-  // TODO: confirm these two.
-  linkedin: "https://www.linkedin.com/in/",
+  linkedin: "https://www.linkedin.com/in/ting-s-71b69a41/",
   github: "https://github.com/hello-world-se-mle",
 };
 
