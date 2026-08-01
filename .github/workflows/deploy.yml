@@ -1,0 +1,47 @@
+name: Deploy to Firebase Hosting
+
+# main is protected and only advances through a pull request, so a push here
+# means develop was merged. That is the release.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # The Firebase project that owns the Hosting site.
+  FIREBASE_PROJECT: ting-portfolio
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      # Lets the job mint an OIDC token, which Workload Identity Federation
+      # trades for GCP credentials. No service account key is ever stored.
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+
+      - name: Deploy
+        run: |
+          npx --yes firebase-tools@13 deploy \
+            --only hosting \
+            --project "$FIREBASE_PROJECT" \
+            --non-interactive \
+            --message "${GITHUB_SHA::7}"
