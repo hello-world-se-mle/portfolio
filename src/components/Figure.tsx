@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { Track } from "@/content/site";
 
 function accent(track: Track) {
-  return track === "analysis" ? "var(--analysis)" : "var(--shipping)";
+  return track === "decisions" ? "var(--decisions)" : "var(--products)";
 }
 
 /**

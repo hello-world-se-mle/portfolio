@@ -9,12 +9,12 @@ const LANE_H = "1.5rem";
  *
  * The sticky rail needs a left margin that a phone doesn't have, so on mobile
  * the same two tracks lie down and run across once, near the top. It makes the
- * argument — analysis above the axis, shipping below — without the room the
+ * argument — decisions above the axis, products below — without the room the
  * vertical version needs.
  */
 function Segment({ span }: { span: Placed }) {
-  const above = span.track === "analysis";
-  const color = above ? "var(--analysis)" : "var(--shipping)";
+  const above = span.track === "decisions";
+  const color = above ? "var(--decisions)" : "var(--products)";
 
   return (
     <div
@@ -43,7 +43,7 @@ function Segment({ span }: { span: Placed }) {
 
 function Lanes({ placed }: { placed: Placed[] }) {
   const count = laneCount(placed);
-  const above = placed[0]?.track === "analysis";
+  const above = placed[0]?.track === "decisions";
   const order = above
     ? [...Array(count).keys()].reverse()
     : [...Array(count).keys()];
@@ -73,7 +73,7 @@ export function TimelineStrip() {
           style={{ left: `${pct(NOW)}%` }}
         />
 
-        <Lanes placed={track("analysis")} />
+        <Lanes placed={track("decisions")} />
 
         <div className="relative h-px bg-rule">
           {YEARS.map((year) => (
@@ -99,12 +99,12 @@ export function TimelineStrip() {
           ))}
         </div>
 
-        <Lanes placed={track("shipping")} />
+        <Lanes placed={track("products")} />
       </div>
 
       <figcaption className="mt-3 flex gap-x-4 font-mono text-[10px] text-graphite">
-        <span className="text-analysis">analysis</span>
-        <span className="text-shipping">shipping</span>
+        <span className="text-decisions">decisions</span>
+        <span className="text-products">products</span>
       </figcaption>
     </figure>
   );

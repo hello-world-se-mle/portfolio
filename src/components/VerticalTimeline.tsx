@@ -6,9 +6,9 @@ import { type Placed, track } from "@/lib/lanes";
 import { drawDelay } from "@/lib/lanes";
 import { pct, range, widthPct } from "@/lib/time";
 
-const analysis = track("analysis");
-const shipping = track("shipping");
-const all = [...analysis, ...shipping];
+const decisions = track("decisions");
+const products = track("products");
+const all = [...decisions, ...products];
 
 /** Rail geometry, in px from the left edge of the rail column. */
 const AXIS_X = 54;
@@ -20,7 +20,7 @@ const BAR = 3;
  *
  * Time reads top to bottom, the same direction as the scroll, so the reader
  * moves through the years by moving through the page. Analysis sits left of
- * the axis and shipping sits right of it; whichever one the current section
+ * the axis and products sits right of it; whichever one the current section
  * is about lights up.
  */
 export function VerticalTimeline() {
@@ -64,7 +64,7 @@ export function VerticalTimeline() {
 
   const active = all.find((s) => s.id === activeId) ?? null;
   const accent = (t: Placed["track"]) =>
-    t === "analysis" ? "var(--analysis)" : "var(--shipping)";
+    t === "decisions" ? "var(--decisions)" : "var(--products)";
 
   /**
    * Distance from the top of the rail. The axis runs newest-first, matching
@@ -76,7 +76,7 @@ export function VerticalTimeline() {
   const segment = (span: Placed) => {
     const isActive = span.id === activeId;
     const left =
-      span.track === "analysis"
+      span.track === "decisions"
         ? AXIS_X - 8 - span.lane * LANE_GAP - BAR
         : AXIS_X + 8 + span.lane * LANE_GAP;
 
@@ -179,8 +179,8 @@ export function VerticalTimeline() {
       </div>
 
       <ul className="mt-7 space-y-0.5 font-mono text-[10px] leading-[1.6]">
-        <li className="text-analysis">analysis</li>
-        <li className="text-shipping">shipping</li>
+        <li className="text-decisions">decisions</li>
+        <li className="text-products">products</li>
       </ul>
     </div>
   );

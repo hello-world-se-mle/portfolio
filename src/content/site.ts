@@ -5,7 +5,7 @@
  * trading monorepo, so the timeline is sourced rather than remembered.
  */
 
-export type Track = "analysis" | "shipping";
+export type Track = "decisions" | "products";
 
 export interface Span {
   /** Also the DOM id of the section this span belongs to. */
@@ -47,7 +47,7 @@ export const person = {
 export const spans: Span[] = [
   {
     id: "genome",
-    track: "analysis",
+    track: "decisions",
     org: "UT Southwestern",
     role: "Data Scientist, intern",
     short: "UTSW",
@@ -56,7 +56,7 @@ export const spans: Span[] = [
   },
   {
     id: "growth",
-    track: "analysis",
+    track: "decisions",
     org: "Meds.com",
     role: "Data Scientist",
     short: "Meds.com",
@@ -65,7 +65,7 @@ export const spans: Span[] = [
   },
   {
     id: "monitoring",
-    track: "analysis",
+    track: "decisions",
     org: "Meds.com",
     role: "Senior Data Scientist",
     short: "Senior DS",
@@ -73,7 +73,7 @@ export const spans: Span[] = [
   },
   {
     id: "wsob",
-    track: "shipping",
+    track: "products",
     org: "Wall Street Option Bets",
     role: "wallstreetoptionbets.com",
     short: "WSOB",
@@ -81,7 +81,7 @@ export const spans: Span[] = [
   },
   {
     id: "dte",
-    track: "shipping",
+    track: "products",
     org: "My 0DTE Options",
     role: "my0dteoptions.com",
     short: "My 0DTE Options",
