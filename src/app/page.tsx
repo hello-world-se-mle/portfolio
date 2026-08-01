@@ -241,8 +241,8 @@ export default function Home() {
             </h2>
             <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-ink/85">
               Email is the fastest way to reach me, and I read all of it. I am
-              always glad to talk about retention and pricing, options, or what
-              it actually takes to run a product on your own.
+              always glad to talk about building and running products — how they
+              get built, and what it takes to keep one alive afterwards.
             </p>
             <ul className="mt-8 space-y-2 pb-10 font-mono text-[13px]">
               <li>
