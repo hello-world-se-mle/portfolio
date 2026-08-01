@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+  Two tracks, two colours.
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  Everything on this page is one of two kinds of work: analysis (the day
+  job) or shipping (the products). The palette encodes that distinction and
+  nothing else — there is no third accent, and neither colour is ever used
+  decoratively.
+*/
+:root {
+  --paper: #edeeea;
+  --ink: #15181b;
+  --graphite: #5c6268;
+  --faint: #9a9f9b;
+  --rule: #d7d9d3;
+  --analysis: #2b3fd1;
+  --shipping: #9c6410;
+  /* GitHub's contribution ramp. A deliberate exception to the two-accent
+     rule: the green is what makes the grid legible as a commit history at
+     a glance, and that recognition is the whole point of the figure. */
+  --commit-1: #9be9a8;
+  --commit-2: #40c463;
+  --commit-3: #30a14e;
+  --commit-4: #216e39;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #0e1013;
+    --ink: #e7e8e5;
+    --graphite: #8b9198;
+    --faint: #5b6167;
+    --rule: #23262a;
+    --analysis: #8296ff;
+    --shipping: #e0a63f;
+    --commit-1: #0e4429;
+    --commit-2: #006d32;
+    --commit-3: #26a641;
+    --commit-4: #39d353;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-analysis: var(--analysis);
+  --color-shipping: var(--shipping);
+  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--analysis);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/*
+  Page-load sequence: the track segments draw downward in the order they
+  happened. One orchestrated moment, then the page holds still.
+*/
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.seg-draw {
+  /* Segments grow from their start date, which sits at the bottom now
+     that the axis runs newest-first. */
+  transform-origin: center bottom;
+  animation: draw 0.75s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+.seg-label {
+  animation: surface 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .seg-draw,
+  .seg-label {
+    animation: none;
+  }
 }

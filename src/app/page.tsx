@@ -1,65 +1,253 @@
-import Image from "next/image";
+import { CommitCalendar } from "@/components/CommitCalendar";
+import { Row, Section } from "@/components/Figure";
+import { VerticalTimeline } from "@/components/VerticalTimeline";
+import { person } from "@/content/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-6xl px-6 pb-24 md:px-10">
+      {/* The timeline is a margin element. Everything else — masthead
+          included — shares one left and right edge inside the content
+          column, so the page reads as a single measure. */}
+      <div className="md:grid md:grid-cols-[112px_minmax(0,1fr)] md:gap-x-12">
+        <div className="hidden md:block">
+          <VerticalTimeline />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        <div>
+          {/* Masthead */}
+          <header className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8 font-mono text-[12px] tracking-[0.02em]">
+            <p>
+              <span className="tracking-[0.14em] uppercase">{person.name}</span>
+              <span className="text-faint"> · {person.location}</span>
+            </p>
+            <p className="text-graphite">
+              {person.title} · {person.credential}
+            </p>
+          </header>
+
+          {/* Thesis */}
+          <div className="pt-6 pb-20 md:pt-16 md:pb-28">
+            <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.015em]">
+              Data scientist by day.
+              <br />
+              <em className="italic">Software engineer by night.</em>
+            </h1>
+
+            <div className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
+              <p className="text-[1.125rem] leading-[1.6] text-ink/85">
+                I own analytics at Meds.com — funnel, retention, lifetime value,
+                and the monitoring that keeps revenue from breaking quietly. On
+                my own time I designed, built, and now run two live
+                options-trading platforms.
+              </p>
+              <ul className="space-y-1 font-mono text-[11px] leading-[1.7] tracking-[0.02em] text-graphite">
+                <li>2 live products</li>
+                <li>150+ registered users</li>
+                <li>50 subscribers +</li>
+                <li className="text-shipping">sole builder</li>
+              </ul>
+            </div>
+
+            {/* The headline claims a night shift. This is the evidence. */}
+            <div className="mt-14 md:mt-16">
+              <CommitCalendar />
+            </div>
+          </div>
+
+          <Section
+            id="dte"
+            track="shipping"
+            kicker="Mar 2026 — now"
+            title="My 0DTE Options"
+            href="https://my0dteoptions.com"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <Row
+              note={
+                <>
+                  150+ registered users
+                  <br />
+                  50 subscribers +
+                </>
+              }
+            >
+              <p>
+                A subscription platform for traders working options that expire
+                the same day. It watches a universe of fourteen core tickers
+                plus a rotating set of featured names through the session,
+                scores where each one sits, and puts that read on the web and on
+                iOS before it goes stale.
+              </p>
+            </Row>
+            <Row note="sole builder">
+              <p>
+                I designed it, built it, and I run it. Nobody else has ever
+                committed to the repository — which means every decision in it,
+                good or bad, is one I had to live with afterwards.
+              </p>
+            </Row>
+          </Section>
+
+          <Section
+            id="wsob"
+            track="shipping"
+            kicker="Feb 2026 — now"
+            title="Wall Street Option Bets"
+            href="https://wallstreetoptionbets.com"
           >
-            Documentation
-          </a>
+            <Row note="3,600+ stocks scored daily">
+              <p>
+                An AI stock-scoring platform. It scores thousands of stocks
+                every day, then puts that behind a screener, watchlists, paper
+                trading, and streaming AI chat. The iOS app is on the App Store.
+              </p>
+            </Row>
+            <Row note="sole builder">
+              <p>
+                WSOB and 0DTE are separate products with separate customers and
+                separate billing. I build and run both.
+              </p>
+            </Row>
+          </Section>
+
+          <Section
+            id="monitoring"
+            track="analysis"
+            kicker="Apr 2026 — now"
+            title="Watching the money move"
+          >
+            <Row note="3 revenue surfaces instrumented">
+              <p>
+                At Meds.com I designed and deployed monitoring and alerting
+                across every revenue-critical touchpoint — the conversion funnel
+                on the site, order creation, and payment processing. When one of
+                them breaks, it surfaces in minutes instead of at the end of the
+                month.
+              </p>
+            </Row>
+            <Row note="reporting to the c-suite">
+              <p>
+                I am the data partner the executive team brings questions to,
+                which means the job is only half analysis. The other half is
+                turning a metric into a decision someone can actually make.
+              </p>
+            </Row>
+          </Section>
+
+          <Section
+            id="growth"
+            track="analysis"
+            kicker="Sep 2022 — now"
+            title="Where growth actually comes from"
+          >
+            <Row
+              note={
+                <>
+                  funnel · cohort · retention
+                  <br />
+                  ltv modelling
+                </>
+              }
+            >
+              <p>
+                Advanced analytics across customer, payment, and marketing data:
+                finding which levers move retention and revenue, and which ones
+                only look like they do. The interesting work is almost never the
+                model — it is framing an ambiguous question so that the answer
+                can change what the company does next.
+              </p>
+            </Row>
+          </Section>
+
+          <Section
+            id="genome"
+            track="analysis"
+            kicker="Jan 2022 — Aug 2022"
+            title="Patterns in the genome"
+          >
+            <Row note="machine learning · deep learning">
+              <p>
+                At UT Southwestern I designed and trained convolutional networks
+                to find recurring structural and sequence patterns in the human
+                genome. It runs on the same instinct as the trading work: find
+                the thing that repeats, then do the harder work of proving it is
+                not noise.
+              </p>
+            </Row>
+          </Section>
+
+          {/* About */}
+          <section
+            id="about"
+            className="scroll-mt-20 border-t border-rule pt-8 md:pt-10"
+          >
+            <p className="font-mono text-[11px] tracking-[0.16em] text-graphite uppercase">
+              about
+            </p>
+            <div className="mt-7 space-y-5 pb-16 md:pb-24">
+              <Row note={person.credential}>
+                <p>
+                  I came to data science through a Ph.D. in Biomedical
+                  Engineering, which is mostly a long training in being careful
+                  about what the evidence supports. That habit is the part I
+                  kept.
+                </p>
+              </Row>
+              <Row>
+                <p>
+                  The rest is a bias for shipping. Analysis that stops at a
+                  recommendation is unfinished work, so I tend to keep going
+                  until something is running — a monitor, a pipeline, a product
+                  with customers on it.
+                </p>
+              </Row>
+            </div>
+          </section>
+
+          {/* Contact */}
+          <section
+            id="contact"
+            className="scroll-mt-20 border-t border-rule pt-8 md:pt-10"
+          >
+            <p className="font-mono text-[11px] tracking-[0.16em] text-graphite uppercase">
+              contact
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(1.9rem,4.2vw,2.9rem)] leading-[1.08]">
+              Say hello.
+            </h2>
+            <ul className="mt-8 space-y-2 pb-10 font-mono text-[13px]">
+              <li>
+                <a
+                  className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-current"
+                  href={`mailto:${person.email}`}
+                >
+                  {person.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-current"
+                  href={person.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  linkedin ↗
+                </a>
+              </li>
+              <li>
+                <a
+                  className="underline decoration-rule underline-offset-4 transition-colors hover:decoration-current"
+                  href={person.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  github ↗
+                </a>
+              </li>
+            </ul>
+          </section>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
