@@ -29,7 +29,6 @@ export const DOMAIN = { start: "2021-09", end: "2026-10" } as const;
 export const NOW = "2026-07";
 
 export const person = {
-  // TODO: confirm the full name and how you want it set.
   name: "Ting Su",
   title: "Data Scientist & Software Engineer",
   credential: "Ph.D., Biomedical Engineering",
