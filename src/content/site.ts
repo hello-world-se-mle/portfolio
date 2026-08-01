@@ -28,6 +28,12 @@ export const DOMAIN = { start: "2021-09", end: "2026-10" } as const;
 /** Today, as far as the site is concerned. Bump when you update the page. */
 export const NOW = "2026-07";
 
+/**
+ * When the published numbers were last true. Undated figures read as
+ * unverifiable, so the page always says how fresh they are.
+ */
+export const METRICS_AS_OF = "Aug 2026";
+
 export const person = {
   name: "Ting Su",
   title: "Data Scientist & Software Engineer",

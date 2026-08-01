@@ -26,10 +26,29 @@ const mono = IBM_Plex_Mono({
   subsets: ["latin"],
 });
 
+const title = `${person.name} — ${person.title}`;
+const description =
+  "Data scientist and software engineer with a Ph.D. in Biomedical Engineering. I own analytics at Meds.com, and I design, build, and operate two live options-trading platforms on my own.";
+
 export const metadata: Metadata = {
-  title: `${person.name} — ${person.title}`,
-  description:
-    "Data scientist and software engineer with a Ph.D. in Biomedical Engineering. I own analytics at Meds.com, and I design, build, and operate two live options-trading platforms on my own.",
+  // Needed so the social card resolves to an absolute URL.
+  metadataBase: new URL("https://ting-portfolio.web.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    url: "/",
+    siteName: person.name,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({
