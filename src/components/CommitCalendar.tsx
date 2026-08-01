@@ -2,10 +2,9 @@ import { byDay, WINDOW } from "@/content/commits";
 import { person } from "@/content/site";
 
 const WEEKS = 26;
-const CELL = 15;
-const GAP = 3;
-const STEP = CELL + GAP;
-const GUTTER = 26;
+const ROWS = 7;
+/** Width of the weekday-label column, in px. Everything else is fluid. */
+const GUTTER = 24;
 
 const MONTHS = [
   "Jan",
@@ -51,15 +50,15 @@ function Cell({ date }: { date: string }) {
   return (
     <span
       title={`${count || "No"} commit${count === 1 ? "" : "s"} on ${date}`}
-      className="block rounded-[2px]"
-      style={{ width: CELL, height: CELL, background: RAMP[level(count)] }}
+      className="block aspect-square rounded-[2px]"
+      style={{ background: RAMP[level(count)] }}
     />
   );
 }
 
 export function CommitCalendar() {
   const weeks = Array.from({ length: WEEKS }, (_, w) =>
-    Array.from({ length: 7 }, (_, d) => addDays(WINDOW.start, w * 7 + d)),
+    Array.from({ length: ROWS }, (_, d) => addDays(WINDOW.start, w * 7 + d)),
   );
 
   // A month label sits above the first week that starts in that month —
@@ -71,50 +70,48 @@ export function CommitCalendar() {
     if (month === lastMonth) return;
     lastMonth = month;
     const previous = monthTicks[monthTicks.length - 1];
-    if (previous && i - previous.week < 3) {
-      monthTicks.pop();
-    }
+    if (previous && i - previous.week < 3) monthTicks.pop();
     monthTicks.push({ week: i, label: MONTHS[Number(month) - 1] });
   });
 
-  const gridWidth = WEEKS * STEP - GAP;
-
   return (
     <figure>
-      <div style={{ width: GUTTER + GAP * 2 + gridWidth, maxWidth: "100%" }}>
-        {/* Months */}
+      {/* The grid is fluid: columns are fractions of the available width and
+          the cells stay square, so it fits a phone without scrolling. */}
+      <div className="w-full max-w-[520px]">
         <div
           className="relative mb-1.5 h-3.5"
-          style={{ marginLeft: GUTTER + GAP * 2 }}
+          style={{ marginLeft: GUTTER + 6 }}
           aria-hidden
         >
           {monthTicks.map(({ week, label }) => (
             <span
               key={label + week}
               className="absolute font-mono text-[10px] text-faint"
-              style={{ left: week * STEP }}
+              style={{ left: `${(week / WEEKS) * 100}%` }}
             >
               {label}
             </span>
           ))}
         </div>
 
-        <div className="flex" style={{ gap: GAP * 2 }}>
-          {/* Weekdays */}
+        <div className="flex gap-1.5">
           <div
             className="relative shrink-0"
             style={{ width: GUTTER }}
             aria-hidden
           >
-            {[
-              [1, "Mon"],
-              [3, "Wed"],
-              [5, "Fri"],
-            ].map(([row, label]) => (
+            {(
+              [
+                [1, "Mon"],
+                [3, "Wed"],
+                [5, "Fri"],
+              ] as const
+            ).map(([row, label]) => (
               <span
                 key={label}
-                className="absolute right-0 font-mono text-[10px] text-faint"
-                style={{ top: (row as number) * STEP - 2 }}
+                className="absolute right-0 -translate-y-1/2 font-mono text-[9px] text-faint"
+                style={{ top: `${((row + 0.5) / ROWS) * 100}%` }}
               >
                 {label}
               </span>
@@ -122,8 +119,11 @@ export function CommitCalendar() {
           </div>
 
           <div
-            className="grid grid-flow-col grid-rows-7"
-            style={{ gap: GAP }}
+            className="grid min-w-0 flex-1 grid-flow-col gap-[2px] md:gap-[3px]"
+            style={{
+              gridTemplateColumns: `repeat(${WEEKS}, minmax(0, 1fr))`,
+              gridTemplateRows: `repeat(${ROWS}, minmax(0, 1fr))`,
+            }}
             aria-hidden
           >
             {weeks.map((week) =>
@@ -132,7 +132,6 @@ export function CommitCalendar() {
           </div>
         </div>
 
-        {/* Legend */}
         <div
           className="mt-3 flex items-center justify-end gap-1.5 font-mono text-[10px] text-faint"
           aria-hidden
@@ -141,8 +140,8 @@ export function CommitCalendar() {
           {RAMP.map((background, i) => (
             <span
               key={i}
-              className="block rounded-[2px]"
-              style={{ width: CELL - 4, height: CELL - 4, background }}
+              className="block size-2.5 rounded-[2px]"
+              style={{ background }}
             />
           ))}
           <span>More</span>
