@@ -151,10 +151,10 @@ export default function Home() {
             >
               <p>
                 Advanced analytics across customer, payment, and marketing data:
-                finding which levers move retention and revenue, and which ones
-                only look like they do. The interesting work is almost never the
-                model — it is framing an ambiguous question so that the answer
-                can change what the company does next.
+                finding which levers move conversion, retention, revenue, and
+                which ones only look like they do. The interesting work is
+                almost never the model — it is framing an ambiguous question so
+                that the answer can change what the company does next.
               </p>
             </Row>
           </Section>
