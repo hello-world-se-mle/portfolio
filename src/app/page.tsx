@@ -34,26 +34,17 @@ export default function Home() {
             {/* Thesis */}
             <div className="pt-6 pb-20 md:pt-16 md:pb-28">
               <h1 className="font-display text-[clamp(2.25rem,5.4vw,4.5rem)] leading-[0.98] tracking-[-0.015em]">
-                Data scientist by day.
+                Data scientist &amp; software engineer.
                 <br />
-                <em className="italic">Sole builder by night.</em>
+                <em className="italic">Team of one.</em>
               </h1>
 
-              <div className="mt-10 grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,52ch)_minmax(0,1fr)]">
-                <p className="text-[1.125rem] leading-[1.6] text-ink/85">
-                  I own analytics at Meds.com — customer funnel, retention,
-                  lifetime value, and the monitoring that keeps revenue from
-                  breaking quietly. On my own time I designed, built, and now
-                  run two live options-trading platforms.
-                </p>
-                <ul className="space-y-1 font-mono text-[11px] leading-[1.7] tracking-[0.02em] text-graphite">
-                  <li>2 live products</li>
-                  <li>150+ registered users</li>
-                  <li>50 subscribers +</li>
-                  <li className="text-products">2 iOS apps shipped</li>
-                  <li className="pt-1 text-faint">as of {METRICS_AS_OF}</li>
-                </ul>
-              </div>
+              <p className="mt-10 max-w-[52ch] text-[1.125rem] leading-[1.6] text-ink/85">
+                I own analytics at Meds.com — customer funnel, retention,
+                lifetime value, and the monitoring that keeps revenue from
+                breaking quietly. On my own time I designed, built, and now
+                run two live options-trading platforms.
+              </p>
 
               {/* The sticky rail needs a margin a phone hasn't got, so narrow
                 screens get the same two tracks lying down, once. */}
@@ -61,7 +52,7 @@ export default function Home() {
                 <TimelineStrip />
               </div>
 
-              {/* The headline claims a night shift. This is the evidence. */}
+              {/* The headline claims a team of one. This is the evidence. */}
               <div className="mt-12 md:mt-16">
                 <CommitCalendar />
               </div>
@@ -208,8 +199,8 @@ export default function Home() {
               <div className="mt-7 space-y-5 pb-16 md:pb-24">
                 <Row note="the same skill, twice">
                   <p>
-                    By day I tell a company which levers move conversion and
-                    retention. By night I run a subscription business where
+                    At work I tell a company which levers move conversion and
+                    retention. On my own time I run a subscription business where
                     retention is my own problem — my funnel, my churn, my
                     pricing, my money. The two halves of this page are one skill
                     pointed at someone else&rsquo;s business, and then at mine.
